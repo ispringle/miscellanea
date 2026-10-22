@@ -170,3 +170,5 @@ Cargo.lock
 
 .DS_Store
 aoc-cookie
+dictionaries_manifest.json
+syzygies_en*.txt
