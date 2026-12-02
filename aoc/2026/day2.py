@@ -1,56 +1,12 @@
-test_one = "roygbv" # 11
-test_two = "vbgyor" # 30
-test_thr = "vvvvvv" # 35
+calc = lambda s, P="roygbv".index: sum((P(b) - P(a) - 1) % 6 + 1 for a, b in zip(("r", *s), s))
+best = lambda s: calc(sorted(s, key="rvbgyo".index))
 
-track = "roygbv"
+def check(f, cases):
+    for s, want in cases:
+        assert f(s) == want, f"{f.__name__}: {s}"
 
-parse = lambda f: [x.strip() for x in open(f)][0]
+check(calc, [("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)])
+check(best, [("vrvbvg", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)])
 
-def dist(x, y):
-    d = track.index(y) - track.index(x)
-    if d == 0:
-        return 6
-    elif d < 0:
-        return 6 + d
-    else:
-        return d
-    
-def solve_one(x):
-    curr = "r"
-    distance = 0
-    for c in x:
-        distance += dist(curr, c)
-        curr = c
-    return distance
-
-assert solve_one(test_one) == 11, "Part One, test one is wrong."
-assert solve_one(test_two) == 30, "Part One, test two is wrong."
-assert solve_one(test_thr) == 35, "Part one, test three is wrong."
-
-parsed = parse("day2.txt")
-print(solve_one(parsed))
-
-
-def previous(c):
-    if c != "r":
-        return track[track.index(c) - 1]
-    else:
-        'v'
-        
-
-def solve_two(x):
-    rank = {c: (i - 1) % len(track) for i, c in enumerate(track)}
-    sorted_x = "".join(sorted(x, key=rank.get, reverse=True))
-    return solve_one(sorted_x)
-    
-
-test_fou = "vrvbvg" # 33
-test_fiv = "groovyyoyo" # 55
-test_six = "roygbvroygbvroygbv" # 103
-
-assert solve_two(test_fou) == 33, "Part Two, test four is wrong."
-assert solve_two(test_fiv) == 55, "Part Two, test five is wrong."
-assert solve_two(test_six) == 103, "Part Two, test six is wrong."
-
-print(solve_two(parsed))
-
+d = open("day2.txt").read().strip()
+print(calc(d), best(d))
